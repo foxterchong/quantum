@@ -11,7 +11,9 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0b1020;--surface:#141c33;--surface2:#1b2542;--text:#e8ecf7;--dim:#9aa8c7;--border:#2a3657;--accent:#2dd4bf;--accent2:#14b8a6;--gold:#f5b942;--onaccent:#04211d;--navy:#0d1526;--good:#4ade80;--bad:#f87171}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;padding-bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.reader-open{padding-bottom:calc(485px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:560px){body{padding-bottom:calc(326px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}body.reader-open{padding-bottom:calc(580px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 button,input,select,textarea,summary{font:inherit;color:inherit}
 button{min-height:44px;cursor:pointer}
 .wrap{max-width:860px;margin:0 auto;padding:18px 16px 30px}
@@ -82,7 +84,7 @@ th{color:var(--dim);font-size:.9rem}
 .bottomnav button{flex:1;background:none;border:none;padding:.7rem .2rem .6rem;font-weight:700;font-size:.95rem;color:var(--dim);min-height:56px}
 .bottomnav button.on{color:var(--accent2)}
 @media(prefers-color-scheme:dark){.bottomnav button.on{color:var(--accent)}}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy);color:#e8ecf7;border:1px solid #2a3657;border-radius:12px;padding:.8rem 1.2rem;font-weight:700;z-index:60;max-width:92vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(238px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy);color:#e8ecf7;border:1px solid #2a3657;border-radius:12px;padding:.8rem 1.2rem;font-weight:700;z-index:60;max-width:92vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 input[type=file]{max-width:100%}
 .search{width:100%;padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:.5rem 0}
 .fig{margin:16px 0}
@@ -132,12 +134,67 @@ input[type=file]{max-width:100%}
 @keyframes storyPulse{0%,58%,100%{opacity:.68}16%,40%{opacity:1}}
 @media(max-width:560px){.ifig-canvas{height:300px}.hint-chip{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.story-p{animation:none;opacity:1}html{scroll-behavior:auto}}
-@media print{.bottomnav,.btn-primary,.btnrow{display:none}body{padding-bottom:0}}
+
+/* ===== 導讀器 read-aloud bar ===== */
+.reader{position:fixed;left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 16px));bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;box-shadow:0 10px 34px rgba(10,18,40,.28);padding:10px 12px 8px}
+.reader-track{height:5px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:0 2px 9px}
+.reader-track>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s}
+.reader-main{display:flex;gap:.5rem;align-items:stretch}
+.reader-play{flex:1 1 auto;min-height:56px;background:var(--accent);color:var(--onaccent);border:none;border-radius:14px;font-size:1.12rem;font-weight:900;padding:.6rem .8rem}
+.reader-play:active{transform:scale(.985)}
+.reader-ctl{flex:0 0 auto;min-width:52px;min-height:56px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:14px;font-size:1.15rem;font-weight:800;padding:.5rem .55rem}
+.reader-ctl:disabled,.reader-play:disabled{opacity:.42;cursor:default}
+.reader-next-lesson{flex:1 1 auto;min-height:56px;background:var(--navy);color:#2dd4bf;border:1px solid #2a3657;border-radius:14px;font-size:1.05rem;font-weight:900;padding:.6rem .8rem}
+.reader-sub{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:9px}
+.reader-prog{font-weight:800;font-size:.92rem;margin-right:auto;min-width:0}
+.reader-speed{display:flex;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:3px}
+.reader-speed button{min-height:38px;border:none;background:none;border-radius:99px;padding:.25rem .62rem;font-weight:800;font-size:.9rem;color:var(--dim)}
+.reader-speed button.on{background:var(--accent);color:var(--onaccent)}
+.reader-set-btn{min-height:44px;background:none;border:1px solid var(--border);border-radius:99px;padding:.35rem .8rem;font-weight:800}
+.reader-panel{margin-top:9px;border-top:1px dashed var(--border);padding-top:10px;display:flex;flex-direction:column;gap:.65rem}
+.reader-panel[hidden]{display:none}
+.reader-panel label{font-weight:700;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.reader-panel select{flex:1 1 200px;min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);padding:.5rem .7rem;font:inherit}
+.reader-panel input[type=checkbox]{width:26px;height:26px;accent-color:var(--accent);flex:0 0 auto}
+.reader-note{margin:0;color:var(--dim);font-size:.9rem;line-height:1.65}
+.reader-status{margin:7px 2px 1px;color:var(--dim);font-size:.88rem;line-height:1.55}
+[data-read]{scroll-margin-top:18px;scroll-margin-bottom:230px;border-radius:14px}
+@media(hover:hover){[data-read]:hover{outline:2px dashed var(--border);outline-offset:4px}}
+[data-read].reading{outline:3px solid var(--accent);outline-offset:4px;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+@media(max-width:560px){.reader{padding:8px 10px 6px}.reader-play{font-size:1.05rem;min-height:52px}.reader-ctl{min-width:48px;min-height:52px}.reader-next-lesson{min-height:52px}.reader-prog{flex:1 1 100%;margin-right:0;font-size:.9rem}.reader-speed button{padding:.2rem .55rem;min-height:36px}.reader-set-btn{min-height:42px}.reader-status{font-size:.85rem;margin-top:5px}[data-read]{scroll-margin-bottom:330px}.toast{bottom:calc(322px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media print{.bottomnav,.reader,.btn-primary,.btnrow{display:none}body{padding-bottom:0}}
 </style>
 </head>
 <body>
 <main class="wrap" id="app" aria-live="polite"></main>
 <nav class="bottomnav" id="nav" aria-label="主要導覽"></nav>
+<div class="reader" id="readerBar" role="region" aria-label="導讀器：讀課文畀你聽">
+  <div class="reader-track" aria-hidden="true"><i id="readerFill"></i></div>
+  <div class="reader-main">
+    <button type="button" class="reader-play" id="readerPlay">🔊 朗讀呢一堂</button>
+    <button type="button" class="reader-next-lesson" id="readerNextLesson" hidden>讀下一堂 →</button>
+    <button type="button" class="reader-ctl" id="readerPrev" aria-label="上一段">⏮</button>
+    <button type="button" class="reader-ctl" id="readerNext" aria-label="下一段">⏭</button>
+    <button type="button" class="reader-ctl" id="readerStop" aria-label="停">⏹</button>
+  </div>
+  <div class="reader-sub">
+    <span class="reader-prog" id="readerProg" aria-live="polite"></span>
+    <div class="reader-speed" role="group" aria-label="讀嘅速度">
+      <button type="button" data-rate="0.8">0.8×</button><button type="button" data-rate="1">1×</button><button type="button" data-rate="1.25">1.25×</button><button type="button" data-rate="1.5">1.5×</button>
+    </div>
+    <button type="button" class="reader-set-btn" id="readerSetBtn" aria-expanded="false" aria-controls="readerPanel">⚙ 語音</button>
+  </div>
+  <div class="reader-panel" id="readerPanel" hidden>
+    <label>朗讀語言 <select id="readerMode" aria-label="揀朗讀語言">
+      <option value="yue">廣東話（預設）</option>
+      <option value="mandarin">國語（台灣）</option>
+    </select></label>
+    <label>用邊把聲 <select id="readerVoice" aria-label="揀語音"></select></label>
+    <label><input type="checkbox" id="readerQuiz"> 連測驗題目一齊讀（連選項，預設唔讀）</label>
+    <p class="reader-note">撳課文任何一段（標題、圖說、概念、例題……），導讀器就會由嗰段開始讀；讀緊嗰陣隨時可以暫停、跳段或者停。把聲係你部裝置／瀏覽器提供嘅，某啲聲可能要上網先用到；平台本身（課文、插圖、模擬、測驗）完全離線，唔會連出去載入任何嘢。</p>
+  </div>
+  <p class="reader-status" id="readerStatus" aria-live="polite"></p>
+</div>
 <div id="toast"></div>
 <script>
 "use strict";
@@ -1826,7 +1883,7 @@ var SIMS={"double-slit":simDoubleSlit,"wavepacket":simWavepacket,"box":simBox,
 var LS_KEY="qm30-offline-v1";
 var storageOK=false;
 try{localStorage.setItem("__qm_test","1");localStorage.removeItem("__qm_test");storageOK=true;}catch(e){storageOK=false;}
-function defaultState(){return{current:1,completed:{},scores:{},notes:{},bookmarks:{},placement:null,placementDone:false};}
+function defaultState(){return{current:1,completed:{},scores:{},notes:{},bookmarks:{},placement:null,placementDone:false,reader:{rate:1,voiceURI:"",quiz:false,mode:"yue"}};}
 var state=defaultState();
 if(storageOK){try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);
   if(p&&typeof p==="object")state=Object.assign(defaultState(),p);}}catch(e){}}
@@ -1878,7 +1935,7 @@ function formulaBlock(tex){return '<div class="formula-block" role="math" aria-l
 /* ===== routing ===== */
 var view={kind:"home"};
 var simCleanup=null;
-function go(v){if(simCleanup){try{simCleanup();}catch(e){}simCleanup=null;}
+function go(v){readerStop(true);if(simCleanup){try{simCleanup();}catch(e){}simCleanup=null;}
   view=v;render();window.scrollTo(0,0);}
 function renderNav(){
   var items=[["home","🏠 首頁"],["map","🗺 課程地圖"],["tools","🧰 更多工具"]];
@@ -1893,6 +1950,7 @@ function renderNav(){
       else go({kind:"tools",tab:"formulas"});});});
 }
 function render(){
+  readerStop(false);
   if(simCleanup){try{simCleanup();}catch(e){}simCleanup=null;}
   renderNav();
   var app=document.getElementById("app");
@@ -1901,6 +1959,7 @@ function render(){
   else if(view.kind==="lesson")app.innerHTML=lessonHTML(lessonById(view.id)),bindLesson(lessonById(view.id));
   else if(view.kind==="map")app.innerHTML=mapHTML(),bindMap();
   else if(view.kind==="tools")app.innerHTML=toolsHTML(view.tab),bindTools(view.tab);
+  syncReaderForView();
 }
 function storageNote(){
   return storageOK
@@ -1912,7 +1971,7 @@ function homeHTML(){
   var h='<div class="hero"><div class="atom" aria-hidden="true">⚛️</div>'
     +"<h1>量子力學 30 堂課</h1>"
     +'<p class="dim">離線版 · 一步步學：從黑體輻射到量子計算與量子重力。'
-    +"每堂有精準插圖、互動動畫圖（👆 拖滑桿親手玩）、公式推導、模擬、例題與測驗。</p></div>";
+    +"每堂有精準插圖、互動動畫圖（👆 拖滑桿親手玩）、公式推導、模擬、例題與測驗。下方有 🔊 導讀器，隨時可以聽、暫停、跳段。</p></div>";
   h+=roadmapHTML();
   if(!state.placementDone){
     h+='<section class="card"><h2 style="margin-top:0">先測一下程度（5 題，1 分鐘）</h2>'
@@ -2025,8 +2084,8 @@ function levels(x0,x1,yb,gap,n,lab,colors){var s="",i,y;for(i=0;i<n;i++){y=yb-i*
   s+=fl(x0,y,x1,y,(colors&&colors[i])||FC.blue,3)+ft(x1+12,y+6,(lab?lab[i]:""),19,FC.dim,"start");}return s;}
 function figSVG(inner,label,h){return '<svg viewBox="0 0 640 '+(h||360)+'" role="img" aria-label="'+esc(label)+'"><title>'+esc(label)+"</title>"
   +fr(2,2,636,(h||360)-4,FC.panel,FC.grid,16)+inner+"</svg>";}
-function figBlock(tag,title,svg,cap){
-  return '<figure class="fig"><div class="fig-head"><span class="fig-tag">'+esc(tag)+'</span><span class="fig-title">'+esc(title)+'</span><span class="fig-hint">點圖放大</span></div>'
+function figBlock(tag,title,svg,cap,key){
+  return '<figure class="fig"' +(key?' data-read="'+key+'"':"")+'><div class="fig-head"><span class="fig-tag">'+esc(tag)+'</span><span class="fig-title">'+esc(title)+'</span><span class="fig-hint">點圖放大</span></div>'
   +'<button type="button" class="fig-btn" aria-label="放大插圖：'+esc(title)+'">'+svg+"</button>"
   +'<figcaption><b>這張圖在說什麼：</b>'+esc(cap)+"</figcaption></figure>";}
 function bindFigs(){
@@ -2535,7 +2594,7 @@ function extFigBlock(L){
     return '圖片：'+esc(im.file)+' — '+esc(im.author)+'，'+esc(im.license)
       +'，<a href="'+esc(im.url)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons 來源</a>（'+esc(im.mod)+'）';
   }).join("<br>");
-  return '<figure class="fig"><div class="fig-head"><span class="fig-tag">圖 1 · 精準外部圖</span>'
+  return '<figure class="fig" data-read="fig1"><div class="fig-head"><span class="fig-tag">圖 1 · 精準外部圖</span>'
     +'<span class="fig-title">'+esc(d.t)+'</span><span class="fig-hint">點圖放大</span></div>'
     +'<button type="button" class="fig-btn ext" aria-label="放大插圖：'+esc(d.t)+'">'+imgs+'</button>'
     +'<figcaption><b>這張圖在說什麼：</b>'+esc(d.cap)
@@ -3085,7 +3144,7 @@ function interactiveFigHTML(L){
   var story=(FIGDATA[L.id]&&FIGDATA[L.id].story)||[];
   var spots=[[9,11],[50,8],[91,11]].map(function(p,i){
     return '<button type="button" class="hotspot" data-hot="'+i+'" style="left:'+p[0]+'%;top:'+p[1]+'%" aria-label="解說 '+(i+1)+'：'+esc(story[i]?story[i][0]:"")+'">'+(i+1)+"</button>";}).join("");
-  return '<figure class="fig ifig"><div class="fig-head"><span class="fig-tag">🎬 互動動畫圖</span>'
+  return '<figure class="fig ifig" data-read="ifig"><div class="fig-head"><span class="fig-tag">🎬 互動動畫圖</span>'
     +'<span class="fig-title">'+esc(spec.t)+'</span><span class="hint-chip">👆 試試看</span></div>'
     +'<div class="ifig-stage"><canvas class="ifig-canvas" id="ifigCanvas" tabindex="0" role="img" aria-label="互動動畫：'+esc(spec.t)+'。可用下方滑桿和按鈕操作，點圖上編號看解說。"></canvas>'+spots+"</div>"
     +'<div class="ifig-bubble" id="ifigBubble" aria-live="polite"></div>'
@@ -3183,14 +3242,14 @@ function lessonFigsHTML(L){
   var d=FIGDATA[L.id];if(!d)return "";
   if(EXTFIG[L.id])return '<h2>🖼 看圖理解（先看精準圖，再玩互動動畫）</h2>'+extFigBlock(L)+interactiveFigHTML(L);
   return '<h2>🖼 看圖理解（先看圖，再看公式）</h2>'
-    +figBlock("圖 1 · 核心概念",d.ht,figSVG(HERO[L.id](),d.ht+"："+d.hc),d.hc)+interactiveFigHTML(L);
+    +figBlock("圖 1 · 核心概念",d.ht,figSVG(HERO[L.id](),d.ht+"："+d.hc),d.hc,"fig1")+interactiveFigHTML(L);
 }
 function lessonFigsHTML2(L){
   var d=FIGDATA[L.id];if(!d)return "";
   return figBlock("圖 2 · 三格分鏡",d.story.map(function(p){return p[0];}).join(" → "),
       storySVG(d.story,FIGSYM[L.id-1]),
-      d.story.map(function(p){return p[0]+"："+p[1];}).join("；")+"。")
-    +figBlock("圖 3 · 技術圖解",d.tt,figSVG(TECH[L.id](),d.tt+"："+d.tc),d.tc);
+      d.story.map(function(p){return p[0]+"："+p[1];}).join("；")+"。","fig2")
+    +figBlock("圖 3 · 技術圖解",d.tt,figSVG(TECH[L.id](),d.tt+"："+d.tc),d.tc,"fig3");
 }
 function roadmapHTML(){
   var icons=["hν","井","↑↓","V","Bell","前沿"],s='<section class="card"><h3 style="margin-top:0">🗺 視覺路線圖：30 堂一覽</h3><div class="roadmap">';
@@ -3209,43 +3268,44 @@ function lessonHTML(L){
   h+='<p style="margin-top:14px"><span class="chip">'+esc(L.stage)+'</span><span class="chip">約 '+L.minutes+' 分鐘</span>'
     +(state.completed[L.id]?'<span class="chip">✓ 已完成</span>':"")
     +(state.scores[L.id]!=null?'<span class="chip gold">測驗最佳 '+state.scores[L.id]+" / "+L.quiz.length+"</span>":"")+"</p>";
-  h+="<h1>第 "+L.id+" 堂 · "+esc(L.title)+"</h1>";
+  h+='<h1 data-read="title">第 '+L.id+" 堂 · "+esc(L.title)+"</h1>";
   h+='<p class="dim">'+esc(L.en)+"</p>";
-  h+='<section class="card"><h3 style="margin-top:0">🎯 學習目標</h3><p>'+esc(L.goal)+"</p></section>";
+  h+='<section class="card" data-read="goal"><h3 style="margin-top:0">🎯 學習目標</h3><p>'+esc(L.goal)+"</p></section>";
   h+=lessonFigsHTML(L);
-  h+='<h2>💡 直覺圖像</h2><div class="prose">'+L.intuition.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+"</div>";
+  h+='<section data-read="intuition"><h2>💡 直覺圖像</h2><div class="prose">'+L.intuition.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+"</div></section>";
   h+=lessonFigsHTML2(L);
-  L.concepts.forEach(function(c){
-    h+="<h2>"+esc(c.h)+"</h2><div class=\"prose\">"+c.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+"</div>";
+  L.concepts.forEach(function(c,ci){
+    h+='<section data-read="concept-'+ci+'"><h2>'+esc(c.h)+'</h2><div class="prose">'+c.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+"</div>";
     if(c.formula)h+=formulaBlock(c.formula);
     if(c.symbols)h+='<p class="dim small">符號：'+esc(c.symbols)+"</p>";
+    h+="</section>";
   });
   if(L.derivation){
-    h+='<details class="deriv"><summary>📐 推導：'+esc(L.derivation.title)+"（點開一步步看）</summary><ol>"
+    h+='<details class="deriv" data-read="derivation"><summary>📐 推導：'+esc(L.derivation.title)+"（點開一步步看）</summary><ol>"
       +L.derivation.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol></details>";
   }
   if(L.mathBox){
-    h+='<div class="mathbox"><h3 style="margin-top:0">🧮 '+esc(L.mathBox.title)+"</h3>"
+    h+='<div class="mathbox" data-read="mathbox"><h3 style="margin-top:0">🧮 '+esc(L.mathBox.title)+"</h3>"
       +L.mathBox.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+"</div>";
   }
   if(L.sim){
-    h+="<h2>🕹 互動模擬</h2>";
+    h+='<section data-read="sim"><h2>🕹 互動模擬</h2>';
     if(L.simPrompt)h+='<p class="dim">'+esc(L.simPrompt)+"</p>";
-    h+='<div id="simMount"></div>';
+    h+='<div id="simMount"></div></section>';
   }
-  h+='<section class="card"><h3 style="margin-top:0">✏️ 例題</h3><p><b>'+esc(L.example.q)+"</b></p>"
+  h+='<section class="card" data-read="example"><h3 style="margin-top:0">✏️ 例題</h3><p><b>'+esc(L.example.q)+"</b></p>"
     +'<details class="deriv"><summary>看解答</summary><ol>'
     +L.example.solution.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol></details></section>";
-  h+='<div class="callout warn"><h3 style="margin-top:0">⚠️ 常見誤解</h3><p>'+esc(L.misconception.wrong)
+  h+='<div class="callout warn" data-read="misconception"><h3 style="margin-top:0">⚠️ 常見誤解</h3><p>'+esc(L.misconception.wrong)
     +"</p><p><b>正確理解：</b>"+esc(L.misconception.right)+"</p></div>";
   h+="<h2>📝 測驗（"+L.quiz.length+" 題，即時回饋）</h2><div id=\"quizBox\">";
   L.quiz.forEach(function(q,qi){
-    h+='<div class="quiz-q" data-qi="'+qi+'"><p><b>'+(qi+1)+". "+esc(q.q)+"</b></p>"
+    h+='<div class="quiz-q" data-read="quiz-'+qi+'" data-qi="'+qi+'"><p><b>'+(qi+1)+". "+esc(q.q)+"</b></p>"
       +q.options.map(function(o,oi){return '<button type="button" class="opt" data-qi="'+qi+'" data-oi="'+oi+'">'+esc(o)+"</button>";}).join("")
       +'<div class="why" id="why-'+qi+'" hidden></div></div>';
   });
   h+='</div><p id="quizScore" class="dim" aria-live="polite"></p>';
-  h+='<div class="callout"><h3 style="margin-top:0">🚀 課後挑戰</h3><p>'+esc(L.challenge)+"</p></div>";
+  h+='<div class="callout" data-read="challenge"><h3 style="margin-top:0">🚀 課後挑戰</h3><p>'+esc(L.challenge)+"</p></div>";
   h+='<h2>🗒 我的筆記</h2><textarea class="note" id="noteBox" placeholder="寫下這一堂的重點或疑問，會自動保存…">'
     +esc(state.notes[L.id]||"")+'</textarea><p class="dim small" id="noteSaved"></p>';
   h+='<div class="btnrow"><button type="button" class="btn" id="bookmarkBtn">'
@@ -3422,5 +3482,637 @@ function bindTools(tab){
       state=defaultState();save();toast("進度已清除，從第 1 堂重新開始。");go({kind:"home"});});
   }
 }
+/* ===== 導讀器 read-aloud narrator (browser speechSynthesis only, zero external requests) ===== */
+var reader={lessonId:null,segments:[],idx:0,chunk:0,status:"idle",token:0,errors:0,
+  chunkDirty:false,keepAlive:null,voicesLoaded:false,synthOK:("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window)};
+function readerPrefs(){
+  if(!state.reader||typeof state.reader!=="object")state.reader={rate:1,voiceURI:"",quiz:false,mode:"yue"};
+  if([0.8,1,1.25,1.5].indexOf(state.reader.rate)===-1)state.reader.rate=1;
+  if(typeof state.reader.voiceURI!=="string")state.reader.voiceURI="";
+  state.reader.quiz=!!state.reader.quiz;
+  if(state.reader.mode!=="yue"&&state.reader.mode!=="mandarin"){
+    /* old saved prefs predate the language choice: default to Cantonese,
+       and drop any previously auto/manual Mandarin voice so Cantonese wins */
+    state.reader.mode="yue";state.reader.voiceURI="";
+  }
+  return state.reader;
+}
+/* ---- spoken Cantonese conversion (narration only; on-screen text unchanged) ----
+   Standard written Chinese -> spoken Cantonese, longest phrase first, single pass.
+   Physics terms （量子、波函數、機率、測量、能階、穿隧、糾纏…) and fixed
+   compounds （目的、了解、存在、規則、學習目標…) are kept as-is. Applied after
+   speakify(), so formula speech is Cantonese-ified too （的負一次方->嘅負一次方，
+   不等於->唔等於，公分->厘米，奈米->納米）. */
+var YUE_DICT={
+  "我們":"我哋","你們":"你哋","他們":"佢哋","她們":"佢哋","它們":"佢哋","這個":"呢個",
+  "那個":"嗰個","這樣":"咁樣","那樣":"噉樣","但是":"但係","什麼":"乜嘢","為什麼":"點解",
+  "怎麼":"點樣","需要":"要","現在":"而家","裡面":"入面","看到":"睇到","東西":"嘢",
+  "學習":"學","理解":"明","這":"呢","那":"嗰","是":"係","不是":"唔係",
+  "不":"唔","的":"嘅","了":"咗","在":"喺","沒有":"冇","說":"講",
+  "給":"畀","也":"都","還":"仲","很":"好","來":"嚟","回":"返",
+  "著":"緊","它":"佢","她":"佢","他":"佢","您":"你","誰":"邊個",
+  "哪":"邊","哪個":"邊個","哪些":"邊啲","哪種":"邊種","哪裡":"邊度","哪邊":"邊一邊",
+  "這裡":"呢度","那裡":"嗰度","這些":"呢啲","那些":"嗰啲","這次":"今次","這時":"呢陣",
+  "那時":"嗰陣","這麼":"咁","那麼":"咁","這是":"呢個係","那是":"嗰個係","這就是":"呢個就係",
+  "那就是":"嗰個就係","這也":"呢個都","那也":"嗰個都","怎樣":"點樣","怎麼樣":"點","什麼樣":"點樣",
+  "什麼時候":"幾時","什麼地方":"邊度","幹什麼":"做乜","如何":"點樣","為何":"點解","何時":"幾時",
+  "何處":"邊度","何地":"邊度","是否":"係咪","是不是":"係唔係","有沒有":"有冇","能不能":"可唔可以",
+  "會不會":"會唔會","要不要":"要唔要","好不好":"好唔好","對不對":"啱唔啱","知不知道":"知唔知","可不可以":"可唔可以",
+  "嗎":"咩","吧":"啦","不能":"唔可以","不可":"唔可以","不必":"唔使","不用":"唔使",
+  "不需要":"唔使","不知道":"唔知","不明白":"唔明","不理解":"唔明","不存在":"唔存在","不一樣":"唔同",
+  "不對易":"唔對易","不對":"唔啱","不但":"唔單止","不僅":"唔單止","不只":"唔止","不管":"唔理",
+  "不論":"無論","不得不":"一定要","不得":"唔可以","不可避免":"避唔開","不了":"唔到","受不了":"頂唔順",
+  "沒":"冇","沒錯":"冇錯","沒關係":"唔緊要","沒辦法":"冇辦法","沒想到":"估唔到","沒什麼":"冇乜嘢",
+  "沒人":"冇人","沒事":"冇事","無":"冇","無法":"冇辦法","無關":"冇關係","能夠":"可以",
+  "應當":"應該","只有":"得","否則":"唔係嘅話","要不然":"唔係嘅話","要是":"如果","總是":"成日",
+  "老是":"成日","還是":"定係","或是":"或者","像是":"好似","也就是說":"即係話","也就是":"即係",
+  "換句話說":"即係話","意味著":"即係","也許":"可能","因此":"所以","由於":"因為","然而":"但係",
+  "即使":"就算","然後":"跟住","立刻":"即刻","馬上":"即刻","立即":"即刻","還沒":"仲未",
+  "還需":"仲要","尚未":"仲未","正在":"而家","還正在":"而家仲","才":"先","剛才":"啱啱",
+  "剛剛":"啱啱","目的":"目的","的確":"真係","了解":"了解","一目了然":"一目了然","存在":"存在",
+  "在於":"在於","還原":"還原","還給":"畀返","說明":"說明","解說":"解說","圖說":"圖說",
+  "演說":"演說","傳說":"傳說","學說":"學說","假說":"假說","述說":"述說","小說":"小說",
+  "原來":"原來","未來":"未來","由來":"由來","本來":"本來","將來":"將來","來回":"來回",
+  "來源":"來源","來歷":"來歷","來賓":"來賓","來電":"來電","從來":"一向","回答":"回答",
+  "回路":"回路","回旋":"回旋","回應":"回應","回收":"回收","回歸":"回歸","回饋":"回饋",
+  "回顧":"回顧","回憶":"回憶","回報":"回報","回覆":"回覆","回音":"回音","回聲":"回聲",
+  "著名":"著名","著作":"著作","顯著":"明顯","接著":"跟住","緊接著":"跟住","隨著":"隨住",
+  "沿著":"沿住","跟著":"跟住","對著":"對住","朝著":"向住","憑著":"憑住","靠著":"靠住",
+  "帶著":"帶住","拖著":"拖住","隔著":"隔住","抱著":"抱住","無限":"無限","無論":"無論",
+  "無窮":"無窮","無所不在":"無所不在","無非":"無非","無疑":"無疑","無條件":"無條件","沉沒":"沉沒",
+  "淹沒":"淹沒","沒落":"沒落","埋沒":"埋沒","吞沒":"吞沒","學習目標":"學習目標","機器學習":"機器學習",
+  "學習者":"學習者","學習率":"學習率","學習中":"學緊","在學習":"學緊","理解為":"理解為","理解成":"理解成",
+  "理解力":"理解力","正確理解":"啱嘅講法","難以理解":"好難明","容易理解":"易明","去理解":"去明","來理解":"嚟明",
+  "深入理解":"深入理解","幫助理解":"幫助理解","不變量":"不變量","不等式":"不等式","規則":"規則","原則":"原則",
+  "法則":"法則","則":"就","若":"如果","若干":"若干","參與":"參與","與其他":"同其他",
+  "與其":"與其","供給":"供給","補給":"補給","把握":"把握","把手":"把手","圖像":"圖像",
+  "影像":"影像","想像":"想像","肖像":"肖像","像":"好似","人才":"人才","天才":"天才",
+  "不然":"不然","不過":"不過","不如":"不如","不妨":"不妨","於是":"於是","倒是":"倒是",
+  "地球":"地球","地面":"地面","地方":"地方","地位":"地位","土地":"土地","本地":"本地",
+  "各地":"各地","目的地":"目的地","場地":"場地","地點":"地點","地區":"地區","地圖":"地圖",
+  "兩地":"兩地","落地":"落地","地下":"地下","地上":"地上","天地":"天地","境地":"境地",
+  "餘地":"餘地","質地":"質地","產地":"產地","領地":"領地","一般地":"一般嚟講","特別地":"特別係",
+  "一個一個地":"逐個","一個一個":"逐個","地":"咁","求和":"求和","總和":"總和","之和":"之和",
+  "飽和":"飽和","溫和":"溫和","和平":"和平","和諧":"和諧","調和":"調和","和":"同",
+  "與":"同","以及":"同埋","從":"由","從前":"從前","從而":"從而","把":"將",
+  "讓":"令","讓我們":"等我哋","讓我":"畀我","讓你":"畀你","讓他":"畀佢","讓她":"畀佢",
+  "讓它":"畀佢","觀看":"睇","看見":"睇見","看看":"睇吓","看起來":"睇落","看法":"睇法",
+  "看作":"睇成","看":"睇","說話":"講嘢","說法":"講法","聽說":"聽講","知道":"知",
+  "給予":"畀","使用":"用","具有":"有","擁有":"有","比如":"例如","喜歡":"鍾意",
+  "喜愛":"鍾意","害怕":"驚","高興":"開心","難過":"唔開心","生氣":"嬲","漂亮":"靚",
+  "便宜":"平","累":"攰","上班":"返工","下班":"收工","今天":"今日","明天":"聽日",
+  "昨天":"尋日","明晚":"聽晚","昨晚":"尋晚","早上":"朝早","晚上":"夜晚","夜裡":"夜晚",
+  "下雨":"落雨","好吃":"好食","吃":"食","喝":"飲","睡":"瞓","走路":"行路",
+  "站在":"企喺","拿":"拎","尋找":"搵","找到":"搵到","找":"搵","想想":"諗吓",
+  "想一想":"諗一諗","想要":"想","試試看":"試吓","試試":"試吓","這張圖在說什麼":"呢張圖講緊乜嘢","在說什麼":"講緊乜嘢",
+  "在說":"講緊","在做":"做緊","在看":"睇緊","在想":"諗緊","在等":"等緊","進來":"入嚟",
+  "進去":"入去","下來":"落嚟","下去":"落去","上來":"上嚟","回去":"返去","一起":"一齊",
+  "重測":"再測","容易":"易","真的":"真係","對的":"啱嘅","一些":"一啲","有些":"有啲",
+  "有的":"有啲","別的":"其他","些":"啲","整個":"成個","多少":"幾多","幾乎":"差唔多",
+  "非常":"好","十分之一":"十分之一","十分":"好","相當於":"等同","相當":"幾","很小":"好細",
+  "一點點":"一啲啲","有一點":"有少少","剩一點":"剩一啲","增加一點":"增加一啲","多一點":"多一啲","少一點":"少一啲",
+  "一點兒":"一啲","一下子":"一下子","一下":"一吓","裡":"入面","裡頭":"入面","裡邊":"入面",
+  "外面":"出面","外頭":"出面","外邊":"出面","家裡":"屋企","回家":"返屋企","在家":"喺屋企",
+  "孩子":"小朋友","小孩":"小朋友","孩子們":"小朋友","人們":"大家","同學們":"同學","朋友們":"朋友",
+  "老師們":"老師","學生們":"學生","別人":"人哋","人家":"人哋","公分":"厘米","奈米":"納米",
+  "軟體":"軟件","硬體":"硬件","網路":"網絡","品質":"質素"
+  ,"這不是":"呢個唔係","那不是":"嗰個唔係","這不對":"呢樣唔啱","這說明":"呢個說明","這表示":"呢個表示","這代表":"呢個代表",
+  "這證明":"呢個證明","這顯示":"呢個顯示","這意味":"呢個意味","這讓":"咁令","這使":"咁令","這會":"咁會",
+  "這可以":"咁可以","這需要":"咁要","這應該":"咁應該","這必須":"咁必須","這能夠":"咁可以","這看起來":"睇落","這聽起來":"聽落",
+  "累積":"累積","累計":"累計","這被稱為":"呢個叫做","被稱為":"叫做","物理":"物理","解釋":"解釋","出現":"出現"
+};
+var YUE_RE=null;
+function toCantonese(text){
+  if(!text)return text;
+  if(!YUE_RE){
+    var keys=Object.keys(YUE_DICT).sort(function(a,b){return b.length-a.length;});
+    YUE_RE=new RegExp(keys.map(function(k){
+      return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|"),"g");
+  }
+  return String(text).replace(YUE_RE,function(m){return YUE_DICT[m];});
+}
+/* ---- turn symbols / TeX into spoken Chinese ---- */
+function speakify(raw){
+  if(!raw)return "";
+  var s=String(raw).replace(/https?:\/\/\S+/g," ");
+  var i,prev;
+  s=s.replace(/\\(?:mathrm|text|mathbf|boldsymbol|operatorname)\{([^{}]+)\}/g," $1 ");
+  s=s.replace(/\\hat\{([^{}]+)\}/g," $1 算符 ").replace(/\\vec\{([^{}]+)\}/g," 向量 $1 ")
+     .replace(/\\(?:bar|tilde|dot|ddot)\{([^{}]+)\}/g," $1 ");
+  for(i=0;i<8;i++){
+    var fi=s.search(/\\d?frac\{/);if(fi===-1)break;
+    var j=s.indexOf("{",fi),groups=[],ok=true;
+    for(var g=0;g<2&&ok;g++){
+      if(s[j]!=="{"){ok=false;break;}
+      var depth=0,start=j;
+      for(;j<s.length;j++){
+        if(s[j]==="{")depth++;
+        else if(s[j]==="}"){depth--;if(depth===0){groups.push(s.slice(start+1,j));j++;break;}}
+      }
+      if(depth!==0)ok=false;
+    }
+    if(!ok)break;
+    s=s.slice(0,fi)+" "+groups[1]+" 分之 "+groups[0]+" "+s.slice(j);
+  }
+  s=s.replace(/\\sqrt\{([^{}]+)\}/g," 根號 $1 ").replace(/\\sqrt\s*([A-Za-z0-9])/g," 根號 $1 ");
+  s=s.replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g,function(m,b){
+    return " 矩陣，"+b.replace(/\\\\/g,"；").replace(/&/g,"，")+"，";});
+  var tex={hbar:" h bar ",psi:" 波函數 ",Psi:" 波函數 ",phi:" phi ",varphi:" phi ",theta:" theta ",
+    lambda:" lambda ",nu:" nu ",omega:" omega ",Omega:" omega ",alpha:" alpha ",beta:" beta ",
+    gamma:" gamma ",Gamma:" gamma ",delta:" delta ",Delta:" delta ",epsilon:" epsilon ",
+    zeta:" zeta ",eta:" eta ",kappa:" kappa ",mu:" mu ",pi:" pi ",rho:" rho ",sigma:" sigma ",
+    Sigma:" 求和 ",tau:" tau ",chi:" chi ",xi:" xi ",int:" 積分 ",sum:" 求和 ",prod:" 連乘 ",
+    partial:" 偏微分 ",nabla:" nabla ",infty:" 無限大 ",approx:" 約等於 ",propto:" 正比於 ",
+    times:" 乘 ",cdot:" 乘 ",leq:" 小於等於 ",le:" 小於等於 ",geq:" 大於等於 ",ge:" 大於等於 ",
+    neq:" 不等於 ",ne:" 不等於 ",ll:" 遠小於 ",gg:" 遠大於 ",sim:" 約 ",equiv:" 恆等於 ",
+    pm:" 正負 ",mp:" 負正 ",to:" 到 ",rightarrow:" 到 ",leftarrow:" ",Rightarrow:" 因此 ",
+    langle:"⟨",rangle:"⟩",dagger:" dagger ",exp:" exp ",ln:" ln ",log:" log ",sin:" sin ",
+    cos:" cos ",tan:" tan ",det:" det ",Re:" 實部 ",Im:" 虛部 ",left:" ",right:" ",
+    in:" 屬於 ",otimes:" 張量積 ",oplus:" 直和 ",perp:" 垂直 ",parallel:" 平行 ",angle:" 角 ",
+    forall:" 對所有 ",exists:" 存在 ",ell:" l ",circ:" 合成 ",prime:" 撇 "};
+  s=s.replace(/\\([A-Za-z]+)/g,function(m,w){return tex.hasOwnProperty(w)?tex[w]:" "+w+" ";});
+  s=s.replace(/\^\{([^{}]+)\}/g,function(m,g){
+      if(g==="2")return " 平方 ";if(g==="3")return " 立方 ";
+      if(g==="-1")return " 的負一次方 ";return " 的 "+g+" 次方 ";})
+     .replace(/\^(-?\d)/g,function(m,g){
+      if(g==="2")return " 平方 ";if(g==="3")return " 立方 ";return " 的 "+g+" 次方 ";})
+     .replace(/_\{([^{}]+)\}/g," 下標 $1 ")
+     .replace(/_([A-Za-z]{2,})/g," 下標 $1 ").replace(/_([A-Za-z0-9\u0370-\u03FF])/g," 下標 $1 ");
+  /* scientific notation 10⁻³⁴ before generic superscript handling */
+  var supMap={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-","⁺":"+"};
+  function supToAscii(t){return t.split("").map(function(c){return supMap[c]||c;}).join("");}
+  s=s.replace(/10([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,function(m,g){return " 十的 "+supToAscii(g)+" 次方 ";});
+  s=s.replace(/²/g," 平方 ").replace(/³/g," 立方 ").replace(/⁻¹/g," 的負一次方 ");
+  s=s.replace(/([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,function(m){return " 上標 "+supToAscii(m)+" ";});
+  var subMap={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9",
+    "ₓ":"x","ₑ":"e","ₚ":"p","ₙ":"n","ₘ":"m","ₖ":"k","ₜ":"t","ₐ":"a","ₒ":"o","ᵢ":"i","ⱼ":"j","ₔ":"e"};
+  s=s.replace(/([₀₁₂₃₄₅₆₇₈₉ₓₑₚₙₘₖₜₐₒᵢⱼₔ]+)/g,function(m){
+    return " 下標 "+m.split("").map(function(c){return subMap[c]||c;}).join("")+" ";});
+  /* bra-ket, then norm / absolute value */
+  s=s.replace(/⟨([^|⟩⟨，。；：\s]+)\|([^⟩⟨，。；：\s]+)⟩/g," bra $1 與 ket $2 的內積 ")
+     .replace(/\|([^⟩⟨|，。；：\s]+)⟩/g," ket $1 ")
+     .replace(/⟨([^|⟩⟨，。；：\s]+)\|/g," bra $1 ")
+     .replace(/\|\|([^|]+)\|\|/g," $1 的範數 ")
+     .replace(/\|([^|]+)\|/g," $1 的模 ");
+  s=s.replace(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g," $2 分之 $1 ");
+  s=s.replace(/([A-Za-z0-9)\]\u0370-\u03FFħℏ])\s*\/\s*([A-Za-z0-9(\[\u0370-\u03FFħℏ∂∇√])/g,"$1 除以 $2");
+  var sym={"ħ":" h bar ","ℏ":" h bar ","ψ":" 波函數 ","Ψ":" 波函數 ","φ":" phi ","ϕ":" phi ",
+    "θ":" theta ","λ":" lambda ","ν":" nu ","ω":" omega ","α":" alpha ","β":" beta ","γ":" gamma ",
+    "δ":" delta ","ε":" epsilon ","ϵ":" epsilon ","ζ":" zeta ","η":" eta ","κ":" kappa ",
+    "μ":" mu ","µ":" mu ","π":" pi ","ρ":" rho ","σ":" sigma ","τ":" tau ","χ":" chi ","ξ":" xi ",
+    "Δ":" delta ","Ω":" omega ","Σ":" 求和 ","Π":" 連乘 ","∫":" 積分 ","∮":" 環積分 ",
+    "∂":" 偏微分 ","∇":" nabla ","√":" 根號 ","∞":" 無限大 ","≈":" 約等於 ","∝":" 正比於 ",
+    "≤":" 小於等於 ","≥":" 大於等於 ","≠":" 不等於 ","≪":" 遠小於 ","≫":" 遠大於 ",
+    "→":" 到 ","←":" ","↔":" ","⇒":" 因此 ","±":" 正負 ","∓":" 負正 ","×":" 乘 ","÷":" 除以 ",
+    "†":" dagger ","↑":" 上 ","↓":" 下 ","⊕":" 直和 ","⊗":" 張量積 ","⊥":" 垂直 ","∥":" 平行 ",
+    "∠":" 角 ","∈":" 屬於 ","∉":" 不屬於 ","∀":" 對所有 ","∃":" 存在 ","ℂ":" 複數 ",
+    "ℝ":" 實數 ","ℤ":" 整數 ","ℓ":" l ","°":" 度 ","℃":" 攝氏度 ",
+    "①":" 一 ","②":" 二 ","③":" 三 ","④":" 四 ","⑤":" 五 "};
+  Object.keys(sym).forEach(function(k){s=s.split(k).join(sym[k]);});
+  s=s.replace(/([\u4e00-\u9fff])\s*·\s*(?=[\u4e00-\u9fff])/g,"$1，").replace(/·/g," 乘 ");
+  s=s.replace(/／/g,"或").replace(/\//g,"，");
+  s=s.replace(/\*/g," 乘 ").replace(/Re(?=\()/g," 實部 ").replace(/Im(?=\()/g," 虛部 ");
+  s=s.replace(/Ĥ/g," H 算符 ").replace(/([A-Za-z])\u0302/g," $1 算符 ");
+  s=s.replace(/−(?=\d)/g,"負").replace(/−/g," 減 ");
+  s=s.replace(/(\d)\s*nm\b/g,"$1 奈米").replace(/(\d)\s*μm\b/g,"$1 微米")
+     .replace(/(\d)\s*mm\b/g,"$1 毫米").replace(/(\d)\s*cm\b/g,"$1 公分")
+     .replace(/(\d)\s*km\b/g,"$1 公里").replace(/(\d)\s*eV\b/g,"$1 電子伏特")
+     .replace(/(\d)\s*Hz\b/g,"$1 赫茲").replace(/(\d)\s*kg\b/g,"$1 公斤")
+     .replace(/(\d)\s+K\b/g,"$1 開爾文").replace(/(\d)\s+V\b/g,"$1 伏特")
+     .replace(/(\d)\s+m\b/g,"$1 米").replace(/(\d)\s+s\b/g,"$1 秒");
+  s=s.replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g," ")
+     .replace(/[⚛⭐☆★✓✔⚠✏✕⬇🗒🚀🎯💡🖼🎬🕹📐🧮📝🗺🧰🏠👆📊↻⏮⏭⏹⏸▶🔊⚙️]/g," ")
+     .replace(/️/g,"");
+  s=s.replace(/…/g,"。").replace(/—/g,"，").replace(/(\d)–(\d)/g,"$1 到 $2").replace(/–/g,"-");
+  s=s.replace(/\s+/g," ").replace(/\s+([，。；：？！、）」])/g,"$1").replace(/([（「])\s+/g,"$1");
+  s=s.replace(/([。！？])\s*([。！？])+/g,"$1").trim();
+  return s;
+}
+function chunkText(text){
+  var parts=text.match(/[^。！？；]+[。！？；]?/g)||[text],out=[],cur="";
+  function push(t){if(t&&t.trim())out.push(t.trim());}
+  parts.forEach(function(p){
+    p=p.trim();if(!p)return;
+    if(p.length>130){
+      if(cur){push(cur);cur="";}
+      var subs=p.match(/[^，、：]+[，、：]?/g)||[p],c2="";
+      subs.forEach(function(sp){
+        if(sp.length>130){if(c2){push(c2);c2="";}
+          for(var i=0;i<sp.length;i+=110)push(sp.slice(i,i+110));}
+        else if((c2+sp).length>110){push(c2);c2=sp;}
+        else c2+=sp;});
+      if(c2)push(c2);
+    }else if((cur+p).length>110){push(cur);cur=p;}
+    else cur+=p;
+  });
+  if(cur)push(cur);
+  return out.length?out:[text];
+}
+/* ---- build readable segments for a lesson (page order, controls/credits skipped) ---- */
+function buildSegments(L){
+  var prefs=readerPrefs(),segs=[];
+  function add(key,label,parts){
+    var text=parts.filter(function(x){return x&&String(x).trim();}).join("。");
+    if(!/[。！？]$/.test(text))text+="。";
+    var spoken=speakify(text);
+    if(spoken)segs.push({key:key,label:label,text:spoken,chunks:chunkText(spoken)});
+  }
+  add("title","課名",["第 "+L.id+" 堂，"+L.title,"英文標題，"+L.en]);
+  add("goal","學習目標",["學習目標",L.goal]);
+  var ext=EXTFIG[L.id],fig=FIGDATA[L.id];
+  if(ext)add("fig1","圖 1 精準圖",["圖一，精準外部圖，"+ext.t,"這張圖在說什麼："+ext.cap,
+    ext.legend&&ext.legend.length?"中文標籤對照："+ext.legend.join("；"):""]);
+  else if(fig)add("fig1","圖 1 核心概念",["圖一，核心概念，"+fig.ht,"這張圖在說什麼："+fig.hc]);
+  var spec=IFSPEC[L.id];
+  if(spec)add("ifig","互動動畫圖",["互動動畫圖，"+spec.t,"看什麼："+(spec.look||""),"試試看："+(spec.try||"")]);
+  add("intuition","直覺圖像",["直覺圖像"].concat(L.intuition));
+  if(fig){
+    add("fig2","圖 2 三格分鏡",["圖二，三格分鏡"].concat(fig.story.map(function(p,i){
+      return "第"+["一","二","三"][i]+"格，"+p[0]+"："+p[1];})));
+    add("fig3","圖 3 技術圖解",["圖三，技術圖解，"+fig.tt,"這張圖在說什麼："+fig.tc]);
+  }
+  L.concepts.forEach(function(c,ci){
+    var parts=[c.h].concat(c.body);
+    if(c.formula)parts.push("公式："+c.formula);
+    if(c.symbols)parts.push("符號說明："+c.symbols);
+    add("concept-"+ci,c.h,parts);
+  });
+  if(L.derivation)add("derivation","推導",
+    ["推導，"+L.derivation.title].concat(L.derivation.steps.map(function(st,i){
+      return "第"+(i+1)+"步，"+st;})));
+  if(L.mathBox)add("mathbox","數學工具箱",["數學工具箱，"+L.mathBox.title].concat(L.mathBox.body));
+  if(L.sim&&L.simPrompt)add("sim","互動模擬",["互動模擬，"+L.simPrompt]);
+  add("example","例題",["例題",L.example.q,"解答"].concat(
+    L.example.solution.map(function(st,i){return "第"+(i+1)+"步，"+st;})));
+  add("misconception","常見誤解",["常見誤解",L.misconception.wrong,"正確理解："+L.misconception.right]);
+  if(prefs.quiz)L.quiz.forEach(function(q,qi){
+    add("quiz-"+qi,"測驗第 "+(qi+1)+" 題",
+      ["測驗第 "+(qi+1)+" 題，"+q.q].concat(q.options.map(function(o,oi){
+        return "選項 "+"ABCD"[oi]+"，"+o;})));
+  });
+  add("challenge","課後挑戰",["課後挑戰",L.challenge]);
+  return segs;
+}
+/* ---- voice picking: Cantonese (yue-Hant-HK / yue-HK / zh-HK) first by default;
+        Mandarin (zh-TW first) only in 國語 mode or as fallback ---- */
+function voiceLang(v){return (v.lang||"").toLowerCase().replace(/_/g,"-");}
+function isCantoneseVoice(v){
+  var lang=voiceLang(v),name=(v.name||"").toLowerCase();
+  return lang.indexOf("yue")===0||lang==="zh-hk"||lang==="zh-mo"||
+    /cantonese|廣東|粵語|hong ?kong|香港|sin-?ji|tracy/.test(name);
+}
+function isMandarinVoice(v){
+  var lang=voiceLang(v),name=(v.name||"").toLowerCase();
+  if(isCantoneseVoice(v))return false;
+  return lang==="zh-tw"||lang==="zh-cn"||lang==="zh-sg"||
+    lang.indexOf("zh-hans")===0||lang==="zh"||
+    /mandarin|國語|普通話|taiwan|臺灣|台灣|mei-?jia/.test(name);
+}
+function voiceScore(v,mode){
+  var lang=voiceLang(v),name=(v.name||"").toLowerCase(),sc;
+  var yue=isCantoneseVoice(v),mand=isMandarinVoice(v);
+  if(!yue&&!mand&&lang.indexOf("zh")!==0)return -1;
+  if(mode==="mandarin"){
+    if(lang==="zh-tw")sc=120;else if(lang==="zh-cn")sc=105;
+    else if(lang==="zh-sg")sc=100;else if(mand)sc=95;
+    else if(lang.indexOf("zh")===0)sc=90;else sc=40; /* Cantonese last */
+  }else{
+    if(lang==="yue-hant-hk")sc=130;else if(lang==="yue-hk")sc=125;
+    else if(lang.indexOf("yue")===0)sc=120;else if(lang==="zh-hk")sc=115;
+    else if(lang==="zh-mo")sc=110;else if(yue)sc=105;
+    else if(lang==="zh-tw")sc=60;else if(lang==="zh-cn")sc=50;
+    else if(mand)sc=45;else sc=40; /* Mandarin fallback only */
+  }
+  if(v.localService)sc+=12;
+  if(/sin-?ji|tracy|mei-?jia/.test(name))sc+=3;
+  return sc;
+}
+function zhVoices(){
+  if(!reader.synthOK)return [];
+  var vs=window.speechSynthesis.getVoices()||[];
+  if(vs.length)reader.voicesLoaded=true;
+  var mode=readerPrefs().mode;
+  return vs.filter(function(v){return voiceScore(v,mode)>=0;})
+           .sort(function(a,b){return voiceScore(b,mode)-voiceScore(a,mode);});
+}
+function hasCantoneseVoice(){
+  return zhVoices().some(function(v){return isCantoneseVoice(v);});
+}
+function cantoneseFallback(){
+  return readerPrefs().mode==="yue"&&reader.voicesLoaded&&
+    zhVoices().length>0&&!hasCantoneseVoice();
+}
+function cantoneseFallbackNotice(){
+  return "⚠️ 你部裝置未有廣東話語音，暫時用國語讀。想聽廣東話，可以去裝置「設定」下載廣東話（香港）語音"+
+    "（iPhone：設定 → 輔助使用 → 語音內容 → 聲音；Android：設定 → 語言與輸入 → 文字轉語音輸出），"+
+    "下載完返嚟再撳朗讀就得。";
+}
+function pickVoice(){
+  var prefs=readerPrefs(),vs=zhVoices(),i;
+  if(prefs.voiceURI)for(i=0;i<vs.length;i++)
+    if(vs[i].voiceURI===prefs.voiceURI)return vs[i];
+  return vs.length?vs[0]:null;
+}
+function populateVoices(){
+  var sel=document.getElementById("readerVoice");if(!sel)return;
+  var prefs=readerPrefs(),vs=zhVoices(),auto;
+  if(prefs.mode==="mandarin")auto="自動揀國語聲（台灣優先）";
+  else if(vs.length&&!vs.some(function(v){return isCantoneseVoice(v);}))
+    auto="自動揀聲（未有廣東話，暫時用國語）";
+  else auto="自動揀廣東話聲（香港優先）";
+  var html='<option value="">'+auto+"</option>";
+  if(vs.length)html+=vs.map(function(v){
+    return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+"（"+esc(v.lang)+"，"+
+      (isCantoneseVoice(v)?"廣東話":"國語")+
+      (v.localService?"，裝置內建":"，可能要上網")+"）</option>";}).join("");
+  else html+='<option value="" disabled>搵唔到中文／廣東話語音，會用裝置預設把聲</option>';
+  sel.innerHTML=html;
+  sel.value=(prefs.voiceURI&&vs.some(function(v){return v.voiceURI===prefs.voiceURI;}))?prefs.voiceURI:"";
+}
+/* ---- UI ---- */
+function setReaderStatus(msg){var el=document.getElementById("readerStatus");if(el)el.textContent=msg||"";}
+function defaultReaderStatus(){
+  if(!reader.synthOK)return "呢個瀏覽器唔支援語音朗讀，試吓用 Chrome、Safari 或者 Edge；平台其他功能唔受影響。";
+  if(reader.voicesLoaded&&!zhVoices().length)
+    return "⚠️ 你部裝置搵唔到中文／廣東話語音，讀出嚟可能唔準。去系統設定下載廣東話（香港）語音，之後再試吓。";
+  if(cantoneseFallback())return cantoneseFallbackNotice();
+  return "撳課文任何一段，就可以由嗰段開始聽；隨時可以暫停、跳段、停。"+
+    (readerPrefs().mode==="yue"?"而家係廣東話朗讀。":"而家係國語（台灣）朗讀。");
+}
+function updateReaderUI(){
+  var play=document.getElementById("readerPlay");if(!play)return;
+  var prefs=readerPrefs(),total=reader.segments.length,seg=reader.segments[reader.idx];
+  var inLesson=(view.kind==="lesson");
+  play.disabled=!reader.synthOK||!total;
+  if(reader.status==="playing")play.textContent="⏸ 暫停";
+  else if(reader.status==="paused")play.textContent="▶ 繼續讀";
+  else if(reader.status==="ended")play.textContent="↻ 再聽呢一堂";
+  else if(!inLesson)play.textContent="🔊 讀第 "+reader.lessonId+" 堂";
+  else if(reader.idx>0)play.textContent="🔊 由呢段開始讀";
+  else play.textContent="🔊 朗讀呢一堂";
+  var nl=document.getElementById("readerNextLesson");
+  nl.hidden=!(reader.status==="ended"&&reader.lessonId<30);
+  if(!nl.hidden)nl.textContent="讀第 "+(reader.lessonId+1)+" 堂 →";
+  document.getElementById("readerStop").disabled=
+    !(reader.status==="playing"||reader.status==="paused");
+  document.getElementById("readerPrev").disabled=
+    !reader.synthOK||(reader.idx<=0&&reader.status!=="playing"&&reader.status!=="paused");
+  document.getElementById("readerNext").disabled=
+    !reader.synthOK||(reader.idx>=total-1&&reader.status!=="playing");
+  var prog=document.getElementById("readerProg");
+  if(total)prog.textContent="第 "+reader.lessonId+" 堂 · 第 "+(reader.idx+1)+" / "+total+" 段"+
+    (seg?" · "+seg.label:"");
+  else prog.textContent="";
+  var pct=reader.status==="ended"?100:(total?Math.round(reader.idx/total*100):0);
+  document.getElementById("readerFill").style.width=pct+"%";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){
+    var on=parseFloat(b.dataset.rate)===prefs.rate;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
+  document.getElementById("readerQuiz").checked=prefs.quiz;
+  var modeSel=document.getElementById("readerMode");
+  if(modeSel)modeSel.value=prefs.mode;
+}
+function clearReadingHighlight(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-read].reading"),function(el){
+    el.classList.remove("reading");});
+}
+function highlightCurrent(scroll){
+  clearReadingHighlight();
+  var seg=reader.segments[reader.idx];if(!seg||view.kind!=="lesson")return;
+  var el=document.querySelector('[data-read="'+seg.key+'"]');if(!el)return;
+  el.classList.add("reading");
+  if(scroll){
+    var r=el.getBoundingClientRect();
+    if(r.top<70||r.bottom>window.innerHeight-215){
+      var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try{el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
+      catch(e){el.scrollIntoView();}
+    }
+  }
+}
+/* ---- speech engine: short chunks + keep-alive for Chrome's long-utterance bug ---- */
+function readerKeepAlive(on){
+  if(reader.keepAlive){clearInterval(reader.keepAlive);reader.keepAlive=null;}
+  if(on&&reader.synthOK)reader.keepAlive=setInterval(function(){
+    var sy=window.speechSynthesis;
+    if(reader.status==="playing"&&sy.speaking&&!sy.paused)sy.resume();
+  },10000);
+}
+function speakCurrent(){
+  var seg=reader.segments[reader.idx];
+  if(!seg){finishReading();return;}
+  if(reader.chunk>=seg.chunks.length){
+    reader.idx++;reader.chunk=0;
+    if(reader.idx>=reader.segments.length){finishReading();return;}
+    seg=reader.segments[reader.idx];
+  }
+  highlightCurrent(true);updateReaderUI();
+  var token=++reader.token,prefs=readerPrefs(),voice=pickVoice();
+  /* Cantonese mode + a Cantonese voice (or no voice yet, so lang drives the
+     choice): read spoken Cantonese. If we fell back to a Mandarin voice,
+     read the standard text as-is so it stays intelligible. */
+  var useYue=(prefs.mode==="yue"&&(!voice||isCantoneseVoice(voice)));
+  var chunk=seg.chunks[reader.chunk];
+  var u=new SpeechSynthesisUtterance(useYue?toCantonese(chunk):chunk);
+  u.lang=voice?voice.lang:(prefs.mode==="yue"?"yue-Hant-HK":"zh-TW");
+  if(voice)u.voice=voice;
+  u.rate=prefs.rate;u.pitch=1;
+  u.onend=function(){
+    if(token!==reader.token||reader.status!=="playing")return;
+    reader.errors=0;reader.chunk++;speakCurrent();
+  };
+  u.onerror=function(ev){
+    if(token!==reader.token||reader.status!=="playing")return;
+    if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;
+    reader.errors++;
+    if(reader.errors>2){
+      readerStop(false);
+      setReaderStatus("⚠️ 朗讀停咗（語音引擎出錯）。再撳一次播放，或者喺「⚙ 語音」換一把聲。");
+      updateReaderUI();return;
+    }
+    reader.chunk++;speakCurrent();
+  };
+  window.speechSynthesis.speak(u);
+}
+function startReading(fromIdx){
+  if(!reader.synthOK){setReaderStatus(defaultReaderStatus());return;}
+  if(!reader.segments.length)return;
+  reader.idx=Math.max(0,Math.min(fromIdx,reader.segments.length-1));
+  reader.chunk=0;reader.errors=0;reader.chunkDirty=false;
+  reader.status="playing";reader.token++;
+  var sy=window.speechSynthesis;
+  if(sy.speaking||sy.paused||sy.pending)sy.cancel();
+  if(reader.voicesLoaded&&!zhVoices().length)
+    setReaderStatus("⚠️ 搵唔到中文／廣東話語音，暫時用裝置預設把聲讀，可能唔準；建議去系統設定下載廣東話（香港）語音。");
+  else if(cantoneseFallback())setReaderStatus(cantoneseFallbackNotice());
+  else setReaderStatus("讀緊 · 第 "+(reader.idx+1)+" / "+reader.segments.length+" 段，隨時可以暫停或者停。");
+  readerKeepAlive(true);
+  speakCurrent();
+}
+function pauseReading(){
+  if(reader.status!=="playing")return;
+  reader.status="paused";readerKeepAlive(false);
+  try{window.speechSynthesis.pause();}catch(e){}
+  setReaderStatus("暫停咗喺第 "+(reader.idx+1)+" / "+reader.segments.length+" 段，撳「▶ 繼續讀」接住聽。");
+  updateReaderUI();
+}
+function resumeReading(){
+  if(reader.status!=="paused")return;
+  reader.status="playing";readerKeepAlive(true);
+  var sy=window.speechSynthesis;
+  setReaderStatus(cantoneseFallback()?cantoneseFallbackNotice()
+    :"讀緊 · 第 "+(reader.idx+1)+" / "+reader.segments.length+" 段，隨時可以暫停或者停。");
+  if(reader.chunkDirty||(!sy.speaking&&!sy.pending)){
+    reader.chunkDirty=false;reader.token++;sy.cancel();speakCurrent();
+  }else{
+    sy.resume();updateReaderUI();
+  }
+}
+function readerStop(resetIdx){
+  var wasActive=(reader.status==="playing"||reader.status==="paused");
+  reader.token++;reader.status="idle";reader.chunk=0;reader.chunkDirty=false;
+  if(resetIdx)reader.idx=0;
+  readerKeepAlive(false);
+  if(reader.synthOK&&wasActive)try{window.speechSynthesis.cancel();}catch(e){}
+  clearReadingHighlight();
+  updateReaderUI();
+}
+function finishReading(){
+  reader.token++;reader.status="ended";reader.chunk=0;
+  reader.idx=Math.max(0,reader.segments.length-1);
+  readerKeepAlive(false);clearReadingHighlight();
+  setReaderStatus(reader.lessonId<30
+    ?"🎉 呢一堂讀完啦。可以再聽，或者撳「讀第 "+(reader.lessonId+1)+" 堂」繼續（唔會自動開始）。"
+    :"🎉 最後一堂讀完啦，30 堂全部聽完啦！可以再聽呢一堂。");
+  updateReaderUI();
+}
+function jumpReading(delta){
+  if(!reader.segments.length)return;
+  var target=reader.idx+delta;
+  if(reader.status==="playing"){
+    if(target>=reader.segments.length){finishReading();return;}
+    startReading(Math.max(0,target));
+  }else if(reader.status==="paused"){
+    reader.idx=Math.max(0,Math.min(target,reader.segments.length-1));
+    reader.chunk=0;reader.chunkDirty=true;reader.token++;
+    try{window.speechSynthesis.cancel();}catch(e){}
+    highlightCurrent(true);
+    setReaderStatus("跳咗去第 "+(reader.idx+1)+" / "+reader.segments.length+" 段，撳「▶ 繼續讀」由呢度聽。");
+    updateReaderUI();
+  }else{
+    startReading(target);
+  }
+}
+/* ---- sync with current view; called after every render ---- */
+function syncReaderForView(){
+  readerPrefs();
+  if(view.kind==="lesson"){
+    if(reader.lessonId!==view.id||!reader.segments.length){
+      reader.lessonId=view.id;reader.segments=buildSegments(lessonById(view.id));
+      reader.idx=0;reader.chunk=0;reader.status="idle";
+    }
+  }else{
+    var id=(state.current>=1&&state.current<=30)?state.current:nextLesson().id;
+    if(reader.lessonId!==id||reader.status==="ended"||!reader.segments.length){
+      reader.lessonId=id;reader.segments=buildSegments(lessonById(id));
+      reader.idx=0;reader.chunk=0;if(reader.status!=="ended")reader.status="idle";
+    }
+    if(reader.status==="ended")reader.status="idle";
+  }
+  populateVoices();
+  if(reader.status==="idle")setReaderStatus(defaultReaderStatus());
+  updateReaderUI();
+}
+/* ---- controls (bound once; bar lives outside #app) ---- */
+(function bindReader(){
+  var play=document.getElementById("readerPlay");if(!play)return;
+  play.addEventListener("click",function(){
+    if(reader.status==="playing")pauseReading();
+    else if(reader.status==="paused")resumeReading();
+    else if(view.kind!=="lesson"){openLesson(reader.lessonId);startReading(0);}
+    else startReading(reader.status==="ended"?0:reader.idx);
+  });
+  document.getElementById("readerNextLesson").addEventListener("click",function(){
+    if(reader.lessonId<30){openLesson(reader.lessonId+1);startReading(0);}
+  });
+  document.getElementById("readerStop").addEventListener("click",function(){
+    readerStop(true);setReaderStatus("停咗。撳「🔊 朗讀呢一堂」由頭聽，或者撳課文任何一段由嗰段開始。");
+    updateReaderUI();
+  });
+  document.getElementById("readerPrev").addEventListener("click",function(){jumpReading(-1);});
+  document.getElementById("readerNext").addEventListener("click",function(){jumpReading(1);});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(b){
+    b.addEventListener("click",function(){
+      readerPrefs().rate=parseFloat(b.dataset.rate);save();updateReaderUI();
+      if(reader.status==="playing"){reader.token++;window.speechSynthesis.cancel();speakCurrent();}
+      else if(reader.status==="paused")reader.chunkDirty=true;
+    });});
+  document.getElementById("readerVoice").addEventListener("change",function(ev){
+    readerPrefs().voiceURI=ev.target.value;save();
+    if(reader.status==="playing"){reader.token++;window.speechSynthesis.cancel();speakCurrent();}
+    else if(reader.status==="paused")reader.chunkDirty=true;
+  });
+  document.getElementById("readerMode").addEventListener("change",function(ev){
+    var prefs=readerPrefs();
+    prefs.mode=(ev.target.value==="mandarin")?"mandarin":"yue";
+    prefs.voiceURI="";save();
+    readerStop(false); /* switching language stops narration */
+    populateVoices();
+    setReaderStatus(prefs.mode==="yue"
+      ?(cantoneseFallback()?cantoneseFallbackNotice():"轉咗做廣東話朗讀，撳播放就開始聽。")
+      :"轉咗做國語（台灣）朗讀，撳播放就開始聽。");
+    updateReaderUI();
+  });
+  document.getElementById("readerQuiz").addEventListener("change",function(ev){
+    var prefs=readerPrefs();prefs.quiz=!!ev.target.checked;save();
+    var curKey=reader.segments[reader.idx]?reader.segments[reader.idx].key:null;
+    var wasActive=(reader.status==="playing"||reader.status==="paused");
+    if(wasActive)readerStop(false);
+    reader.segments=buildSegments(lessonById(reader.lessonId));
+    var ni=reader.segments.findIndex(function(sg){return sg.key===curKey;});
+    reader.idx=ni>=0?ni:Math.min(reader.idx,Math.max(0,reader.segments.length-1));
+    reader.chunk=0;
+    setReaderStatus(prefs.quiz?"開咗朗讀測驗題目（連選項一齊讀，唔讀答案）。"
+      :"閂咗朗讀測驗題目，導讀會跳過測驗。");
+    updateReaderUI();
+  });
+  var setBtn=document.getElementById("readerSetBtn"),panel=document.getElementById("readerPanel");
+  setBtn.addEventListener("click",function(){
+    var open=panel.hidden;
+    panel.hidden=!open;
+    setBtn.setAttribute("aria-expanded",open?"true":"false");
+    document.body.classList.toggle("reader-open",open);
+    if(open)populateVoices();
+  });
+  /* tap a section to read from there (ignore interactive controls inside it) */
+  document.getElementById("app").addEventListener("click",function(ev){
+    if(view.kind!=="lesson"||!reader.synthOK)return;
+    var t=ev.target;
+    if(t.closest&&t.closest("button,a,input,textarea,select,summary,label,canvas,.hotspot,.lightbox"))return;
+    var sel=window.getSelection&&window.getSelection();
+    if(sel&&String(sel).trim())return;
+    var el=t.closest?t.closest("[data-read]"):null;
+    if(!el)return;
+    var key=el.getAttribute("data-read");
+    var idx=reader.segments.findIndex(function(sg){return sg.key===key;});
+    if(idx===-1)return;
+    if(idx===reader.idx&&reader.status==="playing")return;
+    if(idx===reader.idx&&reader.status==="paused"){resumeReading();return;}
+    startReading(idx);
+  });
+  if(reader.synthOK){
+    window.speechSynthesis.getVoices();
+    if(window.speechSynthesis.addEventListener)
+      window.speechSynthesis.addEventListener("voiceschanged",function(){
+        populateVoices();
+        if(reader.status==="idle")setReaderStatus(defaultReaderStatus());
+      });
+  }
+  window.addEventListener("beforeunload",function(){
+    if(reader.synthOK)try{window.speechSynthesis.cancel();}catch(e){}
+  });
+})();
+
+
 render();
 </script></body></html>
